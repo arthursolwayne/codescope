@@ -17,7 +17,7 @@ function CodeEdgeComponent({
 }: EdgeProps<EdgeData>) {
   const theme = useCodeScopeStore((state) => state.theme)
 
-  const [edgePath, labelX, labelY] = getBezierPath({
+  const [edgePath] = getBezierPath({
     sourceX,
     sourceY,
     sourcePosition,

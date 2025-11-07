@@ -73,7 +73,7 @@ interface CodeScopeState {
 
 export const useCodeScopeStore = create<CodeScopeState>()(
   devtools(
-    (set, get) => ({
+    (set) => ({
       // Initial state
       nodes: [],
       edges: [],

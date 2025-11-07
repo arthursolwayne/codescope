@@ -6,8 +6,6 @@ import ReactFlow, {
   useNodesState,
   useEdgesState,
   Node,
-  Edge,
-  Connection,
   useReactFlow,
   Panel,
 } from 'reactflow'
@@ -20,7 +18,7 @@ import CodeNodeComponent from './CodeNode'
 import CodeEdgeComponent from './CodeEdge'
 import NodeContextMenu from './NodeContextMenu'
 import GraphControls from './GraphControls'
-import type { CodeNode, CodeEdge as CodeEdgeType } from '../../types'
+import type { CodeNode } from '../../types'
 
 const nodeTypes = {
   default: CodeNodeComponent,
@@ -31,12 +29,11 @@ const edgeTypes = {
 }
 
 export default function CodeGraph() {
-  const { fitView, zoomTo } = useReactFlow()
+  const { fitView } = useReactFlow()
 
   const theme = useCodeScopeStore((state) => state.theme)
   const storeNodes = useCodeScopeStore((state) => state.nodes)
   const storeEdges = useCodeScopeStore((state) => state.edges)
-  const selectedNode = useCodeScopeStore((state) => state.selectedNode)
   const layoutAlgorithm = useCodeScopeStore((state) => state.layoutAlgorithm)
   const miniMapOpen = useCodeScopeStore((state) => state.miniMapOpen)
   const setSelectedNode = useCodeScopeStore((state) => state.setSelectedNode)
@@ -222,7 +219,7 @@ export default function CodeGraph() {
 
         {/* Empty state */}
         {nodes.length === 0 && (
-          <Panel position="center">
+          <Panel position="top-center">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

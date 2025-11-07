@@ -7,7 +7,7 @@ import {
   SimulationNodeDatum,
   SimulationLinkDatum,
 } from 'd3-force'
-import { stratify, tree, cluster } from 'd3-hierarchy'
+import { stratify, tree } from 'd3-hierarchy'
 import dagre from 'dagre'
 import type { CodeNode, CodeEdge, LayoutAlgorithm } from '../types'
 
@@ -133,7 +133,7 @@ export function applyHierarchicalLayout(
 
 export function applyCircularLayout(
   nodes: CodeNode[],
-  edges: CodeEdge[],
+  _edges: CodeEdge[],
   width: number = 1200,
   height: number = 800
 ): CodeNode[] {
