@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-dark-bg text-dark-text-primary font-sans antialiased;
+  }
+  body.light {
+    @apply bg-light-bg text-light-text-primary;
+  }
+}
+
+@layer components {
+  /* Custom scrollbar for dark theme */
+  .scrollbar-custom::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  .scrollbar-custom::-webkit-scrollbar-track {
+    @apply bg-dark-panel;
+  }
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-text-muted;
+  }
+
+  /* Light theme scrollbar */
+  .light .scrollbar-custom::-webkit-scrollbar-track {
+    @apply bg-light-panel;
+  }
+  .light .scrollbar-custom::-webkit-scrollbar-thumb {
+    @apply bg-light-border;
+  }
+  .light .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    @apply bg-light-text-muted;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-dark-panel/80 backdrop-blur-md border border-dark-border/50;
+  }
+  .light .glass {
+    @apply bg-light-panel/80 backdrop-blur-md border border-light-border/50;
+  }
+
+  /* Neon glow effect for dark theme */
+  .neon-glow {
+    box-shadow: 0 0 10px theme('colors.dark.accent.primary'),
+                0 0 20px theme('colors.dark.accent.primary'),
+                0 0 30px theme('colors.dark.accent.primary');
+  }
+
+  /* Soft shadow for light theme */
+  .light .soft-shadow {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04),
+                0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* React Flow custom styles */
+.react-flow__node {
+  @apply cursor-pointer;
+}
+
+.react-flow__edge path {
+  stroke-width: 2;
+}
+
+.react-flow__edge.animated path {
+  stroke-dasharray: 5;
+  animation: dashdraw 0.5s linear infinite;
+}
+
+@keyframes dashdraw {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* Selection styles */
+.react-flow__node.selected {
+  @apply ring-2 ring-dark-accent-primary;
+}
+
+.light .react-flow__node.selected {
+  @apply ring-2 ring-light-accent-primary;
+}
